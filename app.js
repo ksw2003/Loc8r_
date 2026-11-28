@@ -39,7 +39,7 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 
 // ⭐ Render에서 Angular build 경로 (loc8r2 추가)
-app.use(express.static(path.join(__dirname, 'loc8r2', 'app_public', 'build')));
+app.use(express.static(path.join(__dirname, 'Loc8r', 'app_public', 'build')));
 
 // API 라우터
 app.use('/api', apiRouter);
@@ -52,7 +52,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // ⭐ SPA 처리: Angular index.html
 app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'loc8r2', 'app_public', 'build', 'index.html'));
+  res.sendFile(path.join(__dirname, 'Loc8r', 'app_public', 'build', 'index.html'));
 });
 
 // catch 404
