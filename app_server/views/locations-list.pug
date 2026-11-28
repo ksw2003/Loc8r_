@@ -11,7 +11,7 @@ block content
   .row
     .col-12.col-md-8
       .error= message
-      each location in locations
+      app-home-list
         .card
           .card-block
             h4
@@ -26,3 +26,8 @@ block content
 
     .col-12.col-md-4
       p.lead= sidebar
+
+block scripts
+  script(src='/build/main.d946473f88aec006.js')
+  script(src='/build/polyfills.05600847d04151be.js')
+  script(src='/build/runtime.e4985b6c090739db.js')
