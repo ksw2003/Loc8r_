@@ -22,22 +22,26 @@ const register = async (req, res) => {
 };
 
 const login = (req, res) => {
-  if (!req.body.email || !req.body.password) {
-    return res.status(400).json({ message: 'All fields required' });
-  }
+    if (!req.body.email || !req.body.password) {
+        return res.status(400).json({ message: 'All fields required' });
+    }
 
-  passport.authenticate('local', (err, user, info) => {
-    let token;
-    if (err) {
-        return res.status(400).json(err);
-    }
-    if (user) {
-        token = user.generateJwt();
-        res.status(200).json({token});
-    } else {
-        res.status(401).json(info);
-    }
-  })(req,res);
+    passport.authenticate('local', (err, user, info) => {
+        if (err) {
+            console.error('로그인 인증 오류:', err);
+            return res.status(500).json({
+                message: err.message
+            });
+        }
+
+        if (!user) {
+            return res.status(401).json(info);
+        }
+
+        const token = user.generateJwt();
+        return res.status(200).json({ token });
+
+    })(req, res);
 };
 
 module.exports = {
